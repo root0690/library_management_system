@@ -12,7 +12,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gui.window_utils import set_window_icon
 
 from services.audit_service import get_audit_logs, get_audit_log_count
-from services.report_service import export_report_to_pdf
+
+try:
+    from services.report_service import export_report_to_pdf
+except ImportError:
+    export_report_to_pdf = None
 
 
 OFFLINE_MSG = "Server not running — MySQL is offline. Data cannot be loaded."
@@ -150,6 +154,13 @@ class AuditLogsWindow(ctk.CTkToplevel):
 
     def _export_pdf(self):
         if self._offline_guard():
+            return
+        if export_report_to_pdf is None:
+            messagebox.showerror(
+                "Export Unavailable",
+                "PDF export is not available.\n\nUpdate services/report_service.py (needs export_report_to_pdf).",
+                parent=self,
+            )
             return
         logs = getattr(self, "_current_logs", None)
         if logs is None:

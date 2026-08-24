@@ -12,8 +12,14 @@ from gui.window_utils import set_window_icon
 
 from services.report_service import (
     inventory_report, overdue_report, transaction_report,
-    student_activity_report, export_report_to_pdf
+    student_activity_report,
 )
+
+# PDF export may be missing on older copies of report_service.py
+try:
+    from services.report_service import export_report_to_pdf
+except ImportError:
+    export_report_to_pdf = None
 
 
 class ReportsWindow(ctk.CTkToplevel):
@@ -125,6 +131,13 @@ class ReportsWindow(ctk.CTkToplevel):
                 ))
 
             def export():
+                if export_report_to_pdf is None:
+                    messagebox.showerror(
+                        "Export Unavailable",
+                        "PDF export is not available.\n\nUpdate services/report_service.py (needs export_report_to_pdf).",
+                        parent=self,
+                    )
+                    return
                 headers = ["ID", "ISBN", "Title", "Author", "Category", "Qty", "Available"]
                 rows = [
                     [
@@ -178,6 +191,13 @@ class ReportsWindow(ctk.CTkToplevel):
                 ))
 
             def export():
+                if export_report_to_pdf is None:
+                    messagebox.showerror(
+                        "Export Unavailable",
+                        "PDF export is not available.\n\nUpdate services/report_service.py (needs export_report_to_pdf).",
+                        parent=self,
+                    )
+                    return
                 headers = ["Issue ID", "Title", "Student", "Issue Date", "Due Date", "Days Overdue"]
                 data_rows = [
                     [
@@ -231,6 +251,13 @@ class ReportsWindow(ctk.CTkToplevel):
                 ))
 
             def export():
+                if export_report_to_pdf is None:
+                    messagebox.showerror(
+                        "Export Unavailable",
+                        "PDF export is not available.\n\nUpdate services/report_service.py (needs export_report_to_pdf).",
+                        parent=self,
+                    )
+                    return
                 headers = [
                     "Issue ID", "Title", "Student", "Issue Date",
                     "Due Date", "Return Date", "Fine", "Status"
@@ -286,6 +313,13 @@ class ReportsWindow(ctk.CTkToplevel):
                 ))
 
             def export():
+                if export_report_to_pdf is None:
+                    messagebox.showerror(
+                        "Export Unavailable",
+                        "PDF export is not available.\n\nUpdate services/report_service.py (needs export_report_to_pdf).",
+                        parent=self,
+                    )
+                    return
                 headers = ["Student ID", "Name", "Total Issues", "Currently Issued"]
                 data_rows = [
                     [r["StudentID"], r["Name"], r["TotalIssues"], r["CurrentlyIssued"]]

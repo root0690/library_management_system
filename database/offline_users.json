@@ -1,0 +1,14 @@
+{
+  "root": {
+    "Username": "root",
+    "PasswordHash": "055340131fc6231edfc1cdd87ab1c1c2:38c195aba0bbfab42a820e96d01d60bbfd51542bfac33711d33adc77345db280",
+    "Role": "Administrator",
+    "UserID": 1
+  },
+  "root_library": {
+    "Username": "root_library",
+    "PasswordHash": "1c02189556d81e86cdc33a06bf6c33e4:c3374483a4d7091d82d8acbc18459763bf6baa500bad15f11061ef65d103bcc5",
+    "Role": "Librarian",
+    "UserID": 2
+  }
+}

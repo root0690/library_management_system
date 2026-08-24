@@ -35,7 +35,7 @@ APP_NAME = "Library Management System"
 APP_VERSION = "1.0.0"
 
 # Fine settings (default daily fine rate in ₹)
-DEFAULT_FINE_RATE = 2.0  # ₹2 per day
+DEFAULT_FINE_RATE = 10.0  # ₹10 per day
 
 # Loan period (days) — 1 month
 DEFAULT_LOAN_DAYS = 30
